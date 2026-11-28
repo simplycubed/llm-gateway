@@ -64,7 +64,7 @@
   "dependencies": {},
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261109.1",
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "^10.14.0",
