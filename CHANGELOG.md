@@ -9,6 +9,8 @@ config change. Consumers link that block from their bump PR.
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-15
+
 ### Changed
 
 - Dev-only: roll the open dependency updates into one change and clear the
