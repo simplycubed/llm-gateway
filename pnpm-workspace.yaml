@@ -1,7 +1,13 @@
 # pnpm 11 reads overrides from this file.
 # vite 8.2.2 sits inside the advisory range that ends at 8.2.3.
-# minimatch 10 is what typescript-eslint still declares. The patched line is 11,
-# and the only call site passes a path, a pattern, and `{ dot: true }`.
+# minimatch 10 is what typescript-eslint still declares. The patched line is 11.
+# A resolved 11.0.8 still satisfies ^11 and sits inside the range that ends at 11.0.9,
+# so both the v10 replacement and every v11 request pin to 11.0.13.
+# The only call site passes a path, a pattern, and `{ dot: true }`.
+# cross-spawn 7.0.6 is inside both open command-injection ranges. 7.1.2 is the
+# patched release on the line eslint still requests.
 overrides:
   vite: 8.2.6
-  minimatch@10: 11.0.8
+  minimatch@10: 11.0.13
+  minimatch@11: 11.0.13
+  cross-spawn@7: 7.1.2
