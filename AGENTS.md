@@ -44,6 +44,45 @@ roots.
 then build the feature against it. A gate nobody has watched fire is a false clear, so every new
 check lands with a negative control.
 
+## Two TypeScript compilers, on purpose
+
+`pnpm check` builds and typechecks with TypeScript 7, and lints with the TypeScript 6 API. Both
+are installed, and the aliasing in `package.json` is deliberate:
+
+```json
+"@typescript/native": "npm:typescript@^7.0.2",
+"typescript": "npm:@typescript/typescript6@^6.0.2"
+```
+
+`tsc` comes from `@typescript/native` (the real `typescript` package, 7.x) and is what `typecheck`
+and `build` run. `require("typescript")` resolves to `@typescript/typescript6`, which is what
+eslint loads. `tsc6` is also on PATH for comparing compilers.
+
+The reason is a single hard guard. `typescript-eslint` reads `ts.versionMajor` at module load and
+throws when it is 7 or higher. No option disables it: `onUnsupportedTypeScriptVersion: "ignore"`
+only governs the softer range warning inside typescript-estree, not this guard. So the compiler
+eslint sees has to be 6.x, and this layout is the side-by-side arrangement for the two lines.
+
+Two things to know before changing it:
+
+- **Do not collapse this to one `typescript` entry.** Pointing `typescript` at 7.x puts `pnpm lint`
+  back to a hard crash, and pointing it at 6.x silently downgrades the build compiler.
+- **Typed linting would run on TS 6, not TS 7.** Irrelevant today because `eslint.config.js` uses
+  `tseslint.configs.recommended`, the syntactic rule set, which never builds a program. It becomes
+  relevant the moment anything type-aware is adopted.
+
+Package version is not compiler version here: `@typescript/typescript6@6.0.2` ships TypeScript
+6.0.3, so `tsc6 --version` and the package range disagree. That is expected, not a mismatch.
+
+`pnpm peers check` reports an unmet optional peer: typescript-estree wants `@typescript/native`
+at a 7.1 pre-release. That peer is not the build compiler. Leave the stable 7.0.2 in place.
+
+Consumers are unaffected. A library's compatibility surface is its emitted `.d.ts`, not its
+devDependency, and `files` ships `dist` and `src` only. This collapses back to one compiler when
+typescript-eslint ships a release whose plain `typescript` peer admits 7.x
+(https://github.com/simplycubed/llm-gateway/issues/34, upstream
+https://github.com/typescript-eslint/typescript-eslint/issues/10940).
+
 ## Conventions
 
 - **No attribution in commits or PRs:** never a `Co-Authored-By` trailer, a "Generated with…" line,
