@@ -7,6 +7,25 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The `typescript` entry is an alias to @typescript/typescript6, not the
+      # typescript package. typescript-eslint hard-throws at module load on TS >= 7
+      # and needs the TS 6 API. The build compiler is TS 7, installed as
+      # `@typescript/native`. See AGENTS.md, and issue #34 for the condition that
+      # collapses this back to a single compiler.
+      #
+      # Majors on both are held because each one has to move with the other and
+      # with typescript-eslint, so an isolated bump cannot be correct.
+      #
+      # `ignore` also suppresses security updates. Acceptable because these are
+      # devDependency-only and `files` never ships a compiler, so a TypeScript
+      # advisory is a workstation risk rather than a consumer one. Revisit if
+      # typescript becomes a runtime dependency.
+      # Tracked by: https://github.com/simplycubed/llm-gateway/issues/34
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@typescript/native"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development

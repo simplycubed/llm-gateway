@@ -9,6 +9,18 @@ config change. Consumers link that block from their bump PR.
 
 ## [Unreleased]
 
+### Changed
+
+- Dev-only: roll the open dependency updates into one change and clear the
+  open lockfile advisories. `@eslint/js` 9.39.5 → 10.0.1, ESLint 10.15.0 →
+  10.17.0, `@types/node` 26.6.6 → 26.6.12, `@cloudflare/workers-types`
+  5.20261120.1 → 5.20261211.1, `typescript-eslint` 8.73.0 → 8.75.0, `globals`
+  17.14.0 → 17.15.0, `prettier` 3.10.1 → 3.10.3. Overrides pin `cross-spawn` 7
+  to 7.1.2 and `minimatch` 10 and 11 to 11.0.13. The build and typecheck compiler
+  is TypeScript 7 (`@typescript/native`); lint still loads the TypeScript 6 API
+  through the `typescript` alias, because typescript-eslint rejects 7. No runtime
+  dependency and no public API change.
+
 ## [0.2.3] - 2026-11-21
 
 ### Fixed
